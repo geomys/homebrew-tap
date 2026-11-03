@@ -1,0 +1,32 @@
+name: Test formulae
+on:
+  push:
+  pull_request:
+  schedule: # daily at 09:42 UTC, to catch upstream breakage
+    - cron: '42 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Also links the checkout as the geomys/tap tap.
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Test formulae
+        run: |
+          for f in Formula/*.rb; do
+            name="geomys/tap/$(basename "$f" .rb)"
+            brew audit --strict --online "$name"
+            brew install "$name"
+            brew test "$name"
+          done
