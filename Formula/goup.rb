@@ -1,7 +1,6 @@
 class Goup < Formula
   desc "Go command that selects, downloads, and runs Go toolchains"
   homepage "https://github.com/geomys/goup"
-  version "1.0.0"
   license "BSD-3-Clause"
 
   livecheck do
