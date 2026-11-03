@@ -37,11 +37,13 @@ class Goup < Formula
   end
 
   test do
-    # Homebrew sets GOTOOLCHAIN=local, which goup rejects.
+    # Homebrew sets GOTOOLCHAIN=local, which goup rejects, and GOENV=off.
     ENV["GOTOOLCHAIN"] = "local"
     assert_match "GOTOOLCHAIN=local is not supported", shell_output("#{bin}/go version 2>&1", 1)
     ENV.delete "GOTOOLCHAIN"
+    ENV["GOENV"] = testpath/"go.env"
     system bin/"go", "env", "-w", "GOTOOLCHAIN=go1.27.3+auto"
+    assert_match "GOTOOLCHAIN=go1.27.3+auto", (testpath/"go.env").read
     assert_equal "go1.27.3+auto", shell_output("#{bin}/go env GOTOOLCHAIN").chomp
   end
 end
