@@ -10,23 +10,23 @@ class Goup < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/geomys/goup/releases/download/v1.0.0/goup-v1.0.0-darwin-arm64.tar.gz"
-      sha256 "6010c59d1ccda72fbe51e56bc9b788773c1c9a404e592b25bd9f32c248ec6fa8"
+      url "https://github.com/geomys/goup/releases/download/v1.1.0/goup-v1.1.0-darwin-arm64.tar.gz"
+      sha256 "59be4da5c2b50fad80ef0d54758c8e40dc806e97e43616601fb808ec25d561e3"
     end
     on_intel do
-      url "https://github.com/geomys/goup/releases/download/v1.0.0/goup-v1.0.0-darwin-amd64.tar.gz"
-      sha256 "cb13eb36690ae3e5f33be79267dfdf88c4a548644e277536bac9751827bc3a61"
+      url "https://github.com/geomys/goup/releases/download/v1.1.0/goup-v1.1.0-darwin-amd64.tar.gz"
+      sha256 "8f058feb66b77f9a957e466587b3f217506518548d787546a7ddfce215ae6001"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/geomys/goup/releases/download/v1.0.0/goup-v1.0.0-linux-arm64.tar.gz"
-      sha256 "8eea9b91b5b8b91e8eb3ce6aff7f0adad3211ec5475cc4555f76518e44af2779"
+      url "https://github.com/geomys/goup/releases/download/v1.1.0/goup-v1.1.0-linux-arm64.tar.gz"
+      sha256 "2ffc8ea910692344d281eb25e3e2f327ed59809ae809514a054eb84e3554ca5e"
     end
     on_intel do
-      url "https://github.com/geomys/goup/releases/download/v1.0.0/goup-v1.0.0-linux-amd64.tar.gz"
-      sha256 "ee14b9767f9f100b93637086049f273c286128c8033c66945336ddaee15c3ecb"
+      url "https://github.com/geomys/goup/releases/download/v1.1.0/goup-v1.1.0-linux-amd64.tar.gz"
+      sha256 "b96925d8b76740ad5482c3c68730323c42107d7b74ee64f9ae65ae2316d5c4e6"
     end
   end
 
