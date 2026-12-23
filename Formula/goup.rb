@@ -2,6 +2,7 @@ class Goup < Formula
   desc "Go command that selects, downloads, and runs Go toolchains"
   homepage "https://github.com/geomys/goup"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :stable
@@ -34,9 +35,22 @@ class Goup < Formula
 
   def install
     bin.install "go"
+    # Run the gofmt of the default toolchain. Like in a regular Go install, its
+    # version doesn't depend on the go.mod in the current directory.
+    (bin/"gofmt").write <<~SH
+      #!/bin/sh
+      goroot=$(GOTOOLCHAIN=local "#{bin}/go" env GOROOT) || exit
+      exec "$goroot/bin/gofmt" "$@"
+    SH
   end
 
   test do
+    # Homebrew deletes the test directory, including the module cache.
+    ENV["GOFLAGS"] = "-modcacherw"
+    (testpath/"go.mod").write "module m\ngo 1.999\n"
+    assert_equal "package p\n", pipe_output("#{bin}/gofmt", "package  p\n", 0)
+    rm "go.mod"
+
     assert_match(/^go1\./, shell_output("#{bin}/go env GOUPTOOLCHAIN"))
     # Homebrew sets GOENV=off.
     ENV["GOENV"] = testpath/"go.env"
